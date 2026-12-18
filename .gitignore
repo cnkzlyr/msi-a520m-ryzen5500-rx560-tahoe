@@ -1,0 +1,12 @@
+.DS_Store
+._*
+*.log
+*.dmg
+*.zip
+*.tar.gz
+InstallAssistant.pkg
+com.apple.recovery.boot/
+BitLocker*
+.env
+__pycache__/
+*.pyc
