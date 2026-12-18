@@ -88,8 +88,15 @@ GITHUB_TOKEN="<GITHUB_TOKEN>" bash scripts/4-uyap-caneditor-kur.sh
 - `cnkzlyr/uyap-editor-modern` macOS paketini indirir, boşluk bölünme hatasını düzeltir, Java 14 + Havelsan `MacFileUtils` için **`apple-eawt-shim.jar`** (`--patch-module java.desktop`) ekler ve yüksek çözünürlüklü macOS `.icns` simgelerini oluşturur.
 - `cnkzlyr/caneditor` reposunu `uv` + izole Python 3.12 `.venv` ile `~/caneditor` altına kurar, kanun DB + şablonları oluşturup testleri çalıştırır.
 
-### Adım 5: Gizli Smooth Scroll (Mos Arka Plan Servisi)
+### Adım 5: 120 Hz Akıcı Fare Kaydırma (Mac Mouse Fix 2.2.6)
 ```bash
-bash scripts/5-mos-smoothscroll-kur.sh
+bash scripts/5-mac-mouse-fix-kur.sh
 ```
-- Orijinal macOS imleç hareketine hiç dokunmaz; yalnızca fare tekerleği için görünmez (`hideStatusItem=1`) arka plan smooth scroll servisini kurar.
+- Ücretsiz açık kaynak **Mac Mouse Fix 2.2.6** kurar (`CVDisplayLink` 120 Hz senkronlu); orijinal macOS imleç hareketine hiç dokunmaz, ücretli v3 uyarılarını kapatır ve UYAP Java uygulamaları için `AppOverrides` (`smooth=false`) ekleyerek çift smooth scroll çakışmasını önler.
+
+### Adım 6: Full RGB 4:4:4 Ekran Netliği (ASUS VA249HG HDMI YCbCr Düzeltmesi)
+```bash
+bash scripts/6-rgb-ekran-netlik-fix.sh
+```
+- HDMI üzerinden YCbCr TV modunda bulanık açılan **ASUS VA249HG** için Full RGB 4:4:4 EDID override (`/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-6b3/DisplayProductID-24de`, 120 Hz + HDMI ses korunur) yükler ve 1080p ekranda `AppleFontSmoothing=0` ayarlar.
+- Safari'de 120 FPS için: *Ayarlar → İleri Düzey → Web geliştiricileri için özellikleri göster → Özellik Bayrakları → `Prefer Page Rendering Updates near 60fps`* seçeneğini kapatın.

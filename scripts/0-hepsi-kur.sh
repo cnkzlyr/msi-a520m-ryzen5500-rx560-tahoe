@@ -16,8 +16,11 @@ bash "$SCRIPT_DIR/3-eimza-safari-kur.sh"
 echo "[4/5] UYAP Editor Modern + CanEditor..."
 bash "$SCRIPT_DIR/4-uyap-caneditor-kur.sh"
 
-echo "[5/5] Gizli Smooth Scroll (Mos)..."
-bash "$SCRIPT_DIR/5-mos-smoothscroll-kur.sh"
+echo "[5/6] Mac Mouse Fix 2.2.6 (120 Hz akici kaydirma + UYAP uyumlu)..."
+bash "$SCRIPT_DIR/5-mac-mouse-fix-kur.sh"
+
+echo "[6/6] ASUS VA249HG Full RGB 4:4:4 ekran netligi..."
+bash "$SCRIPT_DIR/6-rgb-ekran-netlik-fix.sh"
 
 bash "$SCRIPT_DIR/2-donanim-kontrol.sh"
 echo "✓ Tum post-install adimlari tamamlandi."
