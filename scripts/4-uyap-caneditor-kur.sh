@@ -66,7 +66,7 @@ bash "$TMP/uyap/macos/install.sh"
   "$SABLON_DIR/Contents/Java/apple-eawt-shim.jar"
 
 # Bosluk bolunmesi + --patch-module duzeltmeli baslaticilar
-for pair in "$APP_DIR|dokuman|UYAP Dokuman Editoru|EDITOR_TYPE_DOCUMENT" "$SABLON_DIR|sablon|UYAP Sablon Editoru|EDITOR_TYPE_TEMPLATE"; do
+for pair in "$APP_DIR|dokuman|UYAP Doküman Editörü|EDITOR_TYPE_DOCUMENT" "$SABLON_DIR|sablon|UYAP Şablon Editörü|EDITOR_TYPE_TEMPLATE"; do
   IFS='|' read -r BUNDLE BIN_NAME APP_LABEL DEFAULT_MODE <<< "$pair"
   cat <<BEOF > "$BUNDLE/Contents/MacOS/$BIN_NAME"
 #!/bin/bash
@@ -92,6 +92,8 @@ JAVA_OPTS=(
   "-Djava.library.path=/usr/local/lib:/opt/homebrew/lib:\$BASE_DIR"
   "--patch-module" "java.desktop=\$BASE_DIR/apple-eawt-shim.jar"
   "--add-exports" "java.desktop/com.apple.eawt=ALL-UNNAMED"
+  "-Xdock:icon=\$SCRIPT_DIR/../Resources/AppIcon.icns"
+  "-Xdock:name=$APP_LABEL"
   "-Dapple.laf.useScreenMenuBar=true"
   "-Dapple.awt.application.name=$APP_LABEL"
   "-Dapple.awt.application.appearance=system"
